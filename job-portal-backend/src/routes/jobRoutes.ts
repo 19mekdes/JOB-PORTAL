@@ -21,8 +21,6 @@ import { jobValidation, jobUpdateValidation } from '../middleware/validationMidd
 
 const router = express.Router()
 
-// ========== PUBLIC ROUTES (No authentication required) ==========
-
 router.get('/', getAllJobs)
 
 // Search jobs
@@ -31,13 +29,11 @@ router.get('/search', searchJobs)
 // Get job by ID
 router.get('/:id', getJobById)
 
-// Get job filters (industries, employment types, locations)
 router.get('/filters/options', getJobFilters)
 
 // Get jobs by industry
 router.get('/industry/:industryId', getJobsByIndustry)
 
-// Get jobs by location
 router.get('/location/:city', getJobsByLocation)
 
 // ========== PROTECTED ROUTES (Authentication required) ==========
@@ -48,7 +44,6 @@ router.get('/recommended', protect, getRecommendedJobs)
 
 router.post('/', protect, authorize('Employer'), jobValidation, createJob)
 
-// Get employer's jobs
 router.get('/employer/my-jobs', protect, isEmployer, getEmployerJobs)
 
 // Get job statistics for employer
@@ -60,7 +55,6 @@ router.get('/:jobId/applications', protect, isEmployer, getJobApplications)
 // Update a job
 router.put('/:id', protect, authorize('Employer'), jobUpdateValidation, updateJob)
 
-// Toggle job status (Open/Closed)
 router.patch('/:id/toggle-status', protect, authorize('Employer'), toggleJobStatus)
 
 // Delete a job
