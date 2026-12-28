@@ -109,23 +109,17 @@ router.post('/seeker/experience', authorize('Job Seeker'), addExperience)
 
 router.put('/seeker/experience/:expId', authorize('Job Seeker'), updateExperience)
 
-// Delete experience (Job Seeker)
 router.delete('/seeker/experience/:expId', authorize('Job Seeker'), deleteExperience)
 
-// Add education (Job Seeker)
 router.post('/seeker/education', authorize('Job Seeker'), addEducation)
 
-// Update education (Job Seeker)
 router.put('/seeker/education/:eduId', authorize('Job Seeker'), updateEducation)
 
-// Delete education (Job Seeker)
 router.delete('/seeker/education/:eduId', authorize('Job Seeker'), deleteEducation)
 
 // ========== EMPLOYER PROFILE ROUTES ==========
-// Update employer profile
 router.put('/employer', authorize('Employer'), updateEmployerProfile)
 
-// Upload company logo (Employer)
 router.post('/employer/logo', authorize('Employer'), uploadCompanyLogo)
 
 // Delete company logo (Employer)
