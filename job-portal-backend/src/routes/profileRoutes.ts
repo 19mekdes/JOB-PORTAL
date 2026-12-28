@@ -32,7 +32,6 @@ router.use(protect)
 
 router.get('/me', getProfile)
 
-
 router.get('/me/completion', getProfileCompletion)
 
 // ========== CLOUDINARY MEDIA UPLOAD ROUTES ==========
@@ -108,7 +107,6 @@ router.put('/seeker/skills', authorize('Job Seeker'), updateSkills)
 // Add experience (Job Seeker)
 router.post('/seeker/experience', authorize('Job Seeker'), addExperience)
 
-// Update experience (Job Seeker)
 router.put('/seeker/experience/:expId', authorize('Job Seeker'), updateExperience)
 
 // Delete experience (Job Seeker)

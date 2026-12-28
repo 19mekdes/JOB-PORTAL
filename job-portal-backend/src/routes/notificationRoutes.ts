@@ -8,17 +8,13 @@ const {
   deleteNotification
 } = require('../controllers/notificationController');
 const { protect } = require('../middleware/authMiddleware');
-
-// All notification routes require authentication
 router.use(protect);
 
 // Get all notifications
 router.get('/', getNotifications);
 
-// Get unread count
 router.get('/unread/count', getUnreadCount);
 
-// Mark all as read
 router.put('/mark-all-read', markAllAsRead);
 
 // Mark single as read
