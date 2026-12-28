@@ -46,10 +46,8 @@ router.get('/users', getAllUsers);
 router.get('/users/:userId', getUserById);
 router.put('/users/:userId/status', updateUserStatus);
 
-// Super Admin only routes
 router.put('/users/:userId', isSuperAdmin, updateUser);
 router.post('/users/:userId/reset-password', isSuperAdmin, resetPassword);
-// Allow Admins to delete users (employers/seekers) as well as Super Admins
 router.delete('/users/:userId', isAdmin, deleteUser);
 
 // ========== JOB MANAGEMENT ==========

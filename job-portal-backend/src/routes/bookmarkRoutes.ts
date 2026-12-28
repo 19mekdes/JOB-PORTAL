@@ -20,16 +20,10 @@ router.get('/test', (req, res) => {
 });
 
 router.get('/', getBookmarks);
-
-
 router.get('/count', getBookmarkCount);
-
-
 router.get('/check/:jobId', checkBookmarkStatus);
 
-
 router.post('/:jobId', bookmarkJob);
-
 
 router.delete('/:jobId', removeBookmark);
 

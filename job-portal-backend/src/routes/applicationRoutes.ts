@@ -36,8 +36,6 @@ const upload = multer({
 });
 router.post('/apply/:jobId', protect, authorize('Job Seeker'), upload.single('resume'), applyForJob);
 router.get('/my-applications', protect, authorize('Job Seeker'), getMyApplications);
-
-// Employer routes
 router.get('/job/:jobId', protect, authorize('Employer', 'Admin', 'Super Admin'), getJobApplications);
 router.put('/:applicationId/status', protect, authorize('Employer', 'Admin', 'Super Admin'), updateApplicationStatus);
 router.post('/:applicationId/notes', protect, authorize('Employer', 'Admin', 'Super Admin'), addApplicationNote);

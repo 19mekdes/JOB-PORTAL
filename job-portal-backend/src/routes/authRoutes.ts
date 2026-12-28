@@ -14,8 +14,6 @@ import {
 import { authMiddleware, isAdmin, isEmployer, isJobSeeker } from '../middleware/authMiddleware'
 
 const router = express.Router()
-
-// ========== PUBLIC ROUTES (No authentication required) ==========
 router.post('/register', register)
 router.post('/login', login)
 router.post('/refresh-token', refreshToken)
