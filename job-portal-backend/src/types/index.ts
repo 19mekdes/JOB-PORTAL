@@ -1,6 +1,5 @@
 import { Request } from 'express'
 import { User, UserType, JobSeekerProfile, EmployerProfile } from '@prisma/client'
-
 export interface AuthRequest extends Request {
   user?: User & {
     user_type: UserType
@@ -8,7 +7,6 @@ export interface AuthRequest extends Request {
     employer_profile?: EmployerProfile | null
   }
 }
-
 export interface RegisterInput {
   email: string
   password: string
@@ -35,13 +33,11 @@ export interface JobInput {
   benefits?: string
   is_remote?: boolean
 }
-
 export interface ApplicationInput {
   job_id: string
   cover_letter?: string
   resume_url?: string
 }
-
 export interface ApiResponse<T = any> {
   success: boolean
   message?: string

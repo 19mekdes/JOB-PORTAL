@@ -65,7 +65,6 @@ export interface CompanyStats {
     count: number;
   }[];
 }
-
 export interface CompanyFilters {
   industry_id?: number;
   location?: string;
@@ -77,8 +76,6 @@ export interface CompanyFilters {
   sort_by?: 'company_name' | 'created_at' | 'updated_at';
   sort_order?: 'asc' | 'desc';
 }
-
-
 export interface CompanySearchResult {
   companies: Company[];
   pagination: {
@@ -88,22 +85,16 @@ export interface CompanySearchResult {
     total_pages: number;
   };
 }
-
-
 export interface VerifyCompanyDTO {
   company_id: string;
   is_verified: boolean;
   admin_notes?: string;
 }
-
-
 export interface ActivateCompanyDTO {
   company_id: string;
   is_active: boolean;
   reason?: string;
 }
-
-
 export interface RegisterCompanyDTO {
   company_name: string;
   company_description: string;
@@ -128,8 +119,6 @@ export interface CompanyExtended extends Company {
     facebook?: string;
   };
 }
-
-
 export interface CompanyDocument {
   id: string;
   company_id: string;
@@ -151,7 +140,6 @@ export interface CompanyReviewWithUser extends CompanyReview {
   user_name: string;
   user_avatar?: string;
 }
-
 export interface CompanyWithRating extends Company {
   average_rating: number;
   total_reviews: number;
@@ -163,8 +151,6 @@ export interface IndustryCompanyCount {
   company_count: number;
   active_company_count: number;
 }
-
-
 export interface CompanyActionLog {
   id: string;
   company_id: string;
