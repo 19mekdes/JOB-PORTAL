@@ -48,8 +48,7 @@ router.post('/cover', authorize('Job Seeker'), uploadCover.single('cover_image')
     const profile = await global.prisma.jobSeekerProfile.findFirst({ where: { user_id: userId } });
     if (!profile) return res.status(404).json({ success: false, message: 'Profile record not found' });
 
-  
-    const updated = await global.prisma.jobSeekerProfile.update({
+   const updated = await global.prisma.jobSeekerProfile.update({
       where: { id: profile.id },
       data: { cover_image: req.file.path }
     });
@@ -94,21 +93,11 @@ router.post('/avatar', authorize('Job Seeker'), uploadAvatar.single('avatar'), a
 // ========== JOB SEEKER PROFILE ROUTES ==========
 
 router.put('/seeker', authorize('Job Seeker'), updateSeekerProfile)
-
-// Upload resume (Job Seeker)
 router.post('/seeker/resume', authorize('Job Seeker'), uploadResume)
-
-// Delete resume (Job Seeker)
 router.delete('/seeker/resume', authorize('Job Seeker'), deleteResume)
-
-// Update skills (Job Seeker)
 router.put('/seeker/skills', authorize('Job Seeker'), updateSkills)
-
-// Add experience (Job Seeker)
 router.post('/seeker/experience', authorize('Job Seeker'), addExperience)
-
 router.put('/seeker/experience/:expId', authorize('Job Seeker'), updateExperience)
-
 router.delete('/seeker/experience/:expId', authorize('Job Seeker'), deleteExperience)
 
 router.post('/seeker/education', authorize('Job Seeker'), addEducation)
@@ -126,13 +115,8 @@ router.post('/employer/logo', authorize('Employer'), uploadCompanyLogo)
 router.delete('/employer/logo', authorize('Employer'), deleteCompanyLogo)
 
 // ========== PUBLIC PROFILE ROUTES ==========
-// Get public profile by user ID (no authentication required)
 router.get('/public/:userId', getPublicProfile)
-
-// Get job seeker profile by ID (for employers)
 router.get('/seeker/:seekerId', authorize('Employer'), getSeekerProfileById)
-
-// Get employer profile by ID (for job seekers)
 router.get('/employer/:employerId', getEmployerProfileById)
 
 export default router

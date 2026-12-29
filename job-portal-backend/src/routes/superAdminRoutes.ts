@@ -2,14 +2,12 @@ import express from 'express';
 import {
   getSystemSettings,
   updateSystemSettings,
-  
   getAllAdmins,
   getAdminById,
   createAdmin,
   updateAdmin,
   deleteAdmin,
   updateAdminRole,
-  
   getSystemHealth,
   getSystemLogs,
   clearCache,
@@ -22,7 +20,6 @@ import {
   toggleMaintenanceMode,
   getEmailTemplates,
   updateEmailTemplate,
-
   getAuditLogs,
   clearAuditLogs
 } from '../controllers/superAdminController';
