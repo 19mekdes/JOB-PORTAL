@@ -48,13 +48,10 @@ router.get('/employer/my-jobs', protect, isEmployer, getEmployerJobs)
 
 // Get job statistics for employer
 router.get('/employer/stats', protect, isEmployer, getJobStats)
-
-// Get applications for employer's job
 router.get('/:jobId/applications', protect, isEmployer, getJobApplications)
 
 // Update a job
 router.put('/:id', protect, authorize('Employer'), jobUpdateValidation, updateJob)
-
 router.patch('/:id/toggle-status', protect, authorize('Employer'), toggleJobStatus)
 
 // Delete a job

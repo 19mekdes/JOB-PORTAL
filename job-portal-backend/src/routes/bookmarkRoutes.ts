@@ -10,11 +10,8 @@ const { protect } = require('../middleware/authMiddleware');
 const { authorize } = require('../middleware/roleMiddleware');
 
 const router = express.Router();
-
 router.use(protect);
 router.use(authorize('Job Seeker'));
-
-
 router.get('/test', (req, res) => {
   res.json({ success: true, message: 'Bookmark routes are working!' });
 });
