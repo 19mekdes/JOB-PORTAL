@@ -1,6 +1,5 @@
 import express from 'express';
 import {
-
   getProfile,
   updateProfile,
   updatePassword,
@@ -79,15 +78,11 @@ const upload = multer({
 });
 
 const router = express.Router();
-
-
 router.use(protect);
 
 // ========== PROFILE MANAGEMENT ==========
 
 router.get('/profile', getProfile);
-
-
 router.put('/profile', updateProfile);
 
 // Update password
@@ -97,7 +92,6 @@ router.put('/change-password', updatePassword);
 router.delete('/account', deleteAccount);
 
 // ========== JOB SEEKER SPECIFIC ROUTES ==========
-// Get job seeker profile
 router.get('/seeker/profile', authorize('Job Seeker'), getJobSeekerProfile);
 
 // Update job seeker profile
@@ -111,12 +105,9 @@ router.delete('/seeker/resume', authorize('Job Seeker'), deleteResume);
 
 // Get saved/bookmarked jobs
 router.get('/seeker/saved-jobs', authorize('Job Seeker'), getSavedJobs);
-
-// Get application stats for job seeker
 router.get('/seeker/application-stats', authorize('Job Seeker'), getApplicationStats);
 
 // ========== EMPLOYER SPECIFIC ROUTES ==========
-// Get employer profile
 router.get('/employer/profile', authorize('Employer'), getEmployerProfile);
 
 // Update employer profile
@@ -135,14 +126,12 @@ router.get('/employer/applicants', authorize('Employer'), getCompanyApplicants);
 router.get('/employer/job-stats', authorize('Employer'), getJobStats);
 
 // ========== SETTINGS & PREFERENCES ==========
-// Get notification preferences
 router.get('/notification-preferences', getNotificationPreferences);
 
 // Update notification preferences
 router.put('/notification-preferences', updateNotificationPreferences);
 
 // ========== ACTIVITY LOGS ==========
-// Get user activity log
 router.get('/activity-log', getActivityLog);
 
 export default router;
