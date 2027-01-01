@@ -121,8 +121,6 @@ export const updateSeekerProfile = async (req: AuthRequest, res: Response): Prom
     })
   }
 }
-
-// ========== UPDATE EMPLOYER PROFILE ==========
 export const updateEmployerProfile = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const {

@@ -662,8 +662,6 @@ export const updateNotificationPreferences = async (req: Request, res: Response)
   }
 };
 
-// ========== ACTIVITY LOGS ==========
-
 export const getActivityLog = async (req: Request, res: Response) => {
   try {
     const userId = getUserId(req);
