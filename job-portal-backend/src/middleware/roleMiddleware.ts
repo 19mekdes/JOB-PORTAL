@@ -88,8 +88,6 @@ export const authorize = (...roles: UserRole[]) => {
   }
 }
 
-// ========== PERMISSION-BASED AUTHORIZATION ==========
-
 export const checkPermission = (resource: string, action: string) => {
   return (req: AuthRequest, res: Response, next: NextFunction): void => {
     if (!req.user) {
@@ -232,8 +230,6 @@ export const isSuperAdmin = (req: AuthRequest, res: Response, next: NextFunction
 
   next()
 }
-
-// ========== RESOURCE OWNERSHIP CHECK ==========
 export const isOwnSeekerProfile = (getSeekerIdFromRequest: (req: AuthRequest) => Promise<string | null>) => {
   return async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
@@ -394,7 +390,6 @@ export const authorizeAny = (...middlewares: Array<(req: AuthRequest, res: Respo
   }
 }
 
-// ========== GET USER ROLE ==========
 export const getUserRole = (req: AuthRequest): UserRole | null => {
   if (!req.user) return null
   return req.user.user_type.type_name as UserRole
@@ -410,7 +405,6 @@ export const isUserSuperAdmin = (req: AuthRequest): boolean => {
   return req.user.user_type.type_name === UserRoles.SUPER_ADMIN
 }
 
-// ========== GET USER PERMISSIONS ==========
 export const getUserPermissions = (req: AuthRequest): Permission[] => {
   if (!req.user) return []
   const userRole = req.user.user_type.type_name as UserRole
