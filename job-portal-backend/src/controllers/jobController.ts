@@ -30,8 +30,6 @@ interface JobQueryParams {
   status?: string
   q?: string
 }
-
-// ========== CREATE JOB ==========
 export const createJob = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const {
@@ -146,7 +144,6 @@ export const createJob = async (req: AuthRequest, res: Response): Promise<void> 
   }
 }
 
-// ========== GET ALL JOBS (with filters) ==========
 export const getAllJobs = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const query = req.query as JobQueryParams
@@ -369,8 +366,6 @@ export const getJobById = async (req: AuthRequest, res: Response): Promise<void>
     })
   }
 }
-
-// ========== UPDATE JOB ==========
 export const updateJob = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const {
