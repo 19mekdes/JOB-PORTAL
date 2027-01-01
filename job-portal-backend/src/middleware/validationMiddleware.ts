@@ -105,8 +105,6 @@ export const resetPasswordValidation: ValidationChain[] = [
     .matches(/^(?=.*[A-Za-z])(?=.*\d)/)
     .withMessage('Password must contain at least one letter and one number'),
 ]
-
-// ========== JOB VALIDATIONS ==========
 export const jobValidation: ValidationChain[] = [
   body('title')
     .notEmpty()
@@ -205,8 +203,6 @@ export const jobUpdateValidation: ValidationChain[] = [
       return true
     }),
 ]
-
-// ========== APPLICATION VALIDATIONS ==========
 export const applicationValidation: ValidationChain[] = [
   body('job_id')
     .isUUID()
@@ -252,8 +248,6 @@ export const applicationNoteValidation: ValidationChain[] = [
     .withMessage('Note must be between 3 and 1000 characters')
     .trim(),
 ]
-
-// ========== PROFILE VALIDATIONS ==========
 export const seekerProfileValidation: ValidationChain[] = [
   body('full_name')
     .optional()
@@ -348,7 +342,6 @@ export const employerProfileValidation: ValidationChain[] = [
     .withMessage(`Founded year must be between 1800 and ${new Date().getFullYear()}`),
 ]
 
-// ========== PARAMETER VALIDATIONS ==========
 export const idParamValidation: ValidationChain[] = [
   param('id')
     .isUUID()
@@ -367,7 +360,6 @@ export const userIdParamValidation: ValidationChain[] = [
     .withMessage('Invalid user ID format'),
 ]
 
-// ========== QUERY VALIDATIONS ==========
 export const paginationValidation: ValidationChain[] = [
   query('page')
     .optional()
